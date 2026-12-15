@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Workflow library — Skydive + Codex</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="art.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-10-1v14c4-1.5 7-1 10 1 3-2 6-2.5 10-1V5c-4-1.5-7-1-10 1v14"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5-11-5Zm4 2v6q7 5.5 14 0v-6M23 9v7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16q-2 0-2-2V5q0-2 2-2h9q2 0 2 2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+  </svg>
+  <a class="skip" href="#library">Skip to playbooks</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand">
+        <svg aria-hidden="true" width="42" height="36" viewBox="0 0 44 36" fill="currentColor">
+          <path d="M1 17 23 1h20L21 17H1Z M1 26 10 19.5h12L35.7 9.6H43L21 26H1Z M1 35l9-6.5h12l13.7-10H43L21 35H1Z"/>
+        </svg>
+        Skydive <span>+</span> Codex
+      </div>
+      <nav aria-label="Guide and source">
+        <button id="help" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#guide"/></svg>How to use</button>
+        <a class="source" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Meet Skydive <svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr">on OpenAI, opens in a new tab</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Workflow library</h1>
+        <p>Practical playbooks for working with Skydive and Codex.<br> Pick a workflow, adapt the prompt, and check the result.</p>
+      </div>
+      <div id="flight" aria-hidden="true"></div>
+    </section>
+    <section id="library" aria-label="Playbooks" tabindex="-1">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter by audience">
+          <button aria-pressed="true" data-category="all">All playbooks</button>
+          <button aria-pressed="false" data-category="dev"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Developers</button>
+          <button aria-pressed="false" data-category="business"><svg class="icon" aria-hidden="true"><use href="#case"/></svg>Small business</button>
+          <button aria-pressed="false" data-category="education"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Educators</button>
+        </div>
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input id="query" aria-label="Search playbooks" aria-keyshortcuts="Meta+k Control+k" type="search" placeholder="Search playbooks" autocomplete="off">
+          <kbd aria-hidden="true">Ctrl K</kbd>
+          <button id="clear" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+        </div>
+      </div>
+      <div id="count" role="status" class="sr"></div>
+      <div id="cards"></div>
+      <div id="empty" hidden>
+        <h2>No matching playbooks</h2>
+        <p>Try a different search or explore all three playbooks.</p>
+        <button class="solid" id="reset">Show all playbooks</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Independent demo of suggested workflows.</span>
+    <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Source <span>OpenAI, “Meet Skydive”</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="reader-title" id="reader">
+    <div class="reader-bar">
+      <span id="section-label"></span>
+      <button id="close" aria-label="Close dialog" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      <div id="jump" role="group" aria-label="Go to section">
+        <button data-jump="reader-title">Goal</button>
+        <button data-jump="steps-title">Steps</button>
+        <button data-jump="prompt-title">Prompt</button>
+        <button data-jump="checks-title">Checks</button>
+      </div>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <template id="search-example">
+    <aside class="example" aria-labelledby="example-title">
+      <h3 id="example-title">Example from this build</h3>
+      <p><strong>Expected</strong> Searching for “UI” under All playbooks should return only “Review and revise a UI.”</p>
+      <p><strong>Earlier Codex report</strong> “UI” could match the middle of “build.” Codex changed search to match the start of a word.</p>
+      <p><strong>Observed after the change</strong> Skydive independently searched for “UI” under All playbooks and found only “Review and revise a UI.” With the window about 400 pixels wide, Skydive opened the result and selected Checks.</p>
+      <p><strong>Takeaway</strong> Test a short query against an unrelated word, then follow the result through to the next action.</p>
+    </aside>
+  </template>
+  <template id="instructions">
+    <h2 id="reader-title">How to use this library</h2>
+    <p class="goal">These are suggested ways to work. This demo lets you read a playbook, copy its prompt, and check your own work. It runs no tasks on your behalf.</p>
+    <ol class="steps">
+      <li><strong>Choose an outcome.</strong> Open a playbook and gather the materials in the first step. Close unrelated windows and remove private details.</li>
+      <li><strong>Make the prompt yours.</strong> Copy it into a draft, replace the square brackets, and set your boundaries before you start. For UI revisions, review the proposed change before you pass it to Codex.</li>
+      <li><strong>Review the work.</strong> Tick off each check yourself. Use Reset checks when starting a new task in the same playbook. Reloading the page clears every checklist.</li>
+    </ol>
+    <p class="note">Skydive lets you speak or type instructions and guide actions in desktop apps as they happen. See <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI’s “Meet Skydive” <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>.</p>
+  </template>
+</body>
+</html>
