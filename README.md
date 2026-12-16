@@ -2,6 +2,8 @@
 
 An independent, offline prototype with three suggested workflows. Each playbook pairs a practical goal with step-by-step instructions, a reusable starter prompt, and a checklist for human review. The library helps you plan and verify the work. It never runs a prompt or carries out a task.
 
+More from Pristren: [website](https://pristren.com) · [blog](https://pristren.com/blog/).
+
 ![Workflow library showing audience filters, search, and illustrated cards for UI review, research, and lesson planning](screenshots/workflow-library.png)
 
 ## Quick start
